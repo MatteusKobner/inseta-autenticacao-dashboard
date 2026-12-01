@@ -1,0 +1,9 @@
+.tactical-hud { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; padding:22px 30px 0; }
+.enemy-intent,.charge-panel { border:1px solid #dce4d4; padding:18px; border-radius:10px; background:#f3f6ee; min-width:0; }
+.enemy-intent>span { font-size:.75rem; letter-spacing:1px; color:#60734f; }.enemy-intent h3 { font-size:1rem; line-height:1.5; margin:8px 0; }.enemy-intent p,.charge-panel p { font-size:.875rem; line-height:1.7; color:#596c4d; }
+.intent-heavy { border-color:#d6a47a; background:#fff0df; }.intent-heavy>span,.intent-heavy h3 { color:#8b4c23; }.intent-heavy p { color:#875432; }.intent-break { background:#f8f0e2; border-color:#dcc699; }.intent-recover { background:#eaf3e4; border-color:#b5cda0; }
+.charge-panel label { display:flex; justify-content:space-between; gap:12px; font-size:.875rem; margin-bottom:15px; }.charge-panel label strong { color:#62783d; }.charge-panel p { margin-top:12px; }
+#special-charge { height:12px; accent-color:#b08b3f; }#special-charge::-webkit-progress-value { background:#b08b3f; }#special-charge::-moz-progress-bar { background:#b08b3f; }
+.battle-action:disabled { cursor:not-allowed; }
+@media(max-width:900px) { .tactical-hud { grid-template-columns:1fr; padding:18px 22px 0; } }
+@media(max-width:760px) { .tactical-hud { padding:15px 12px 0; gap:12px; }.enemy-intent,.charge-panel { padding:16px; }.battle-action span { font-size:.8125rem; } }

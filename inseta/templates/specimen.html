@@ -1,0 +1,27 @@
+{% macro specimen(item) -%}
+<svg class="specimen kind-{{ item.kind }} species-{{ item.id }} tone-{{ item.tone }}" viewBox="0 0 240 180" role="img" aria-label="Ilustração detalhada: {{ item.name }}">
+  <circle cx="120" cy="90" r="68" class="specimen-orbit"/>
+  <ellipse class="insect-shadow" cx="120" cy="161" rx="62" ry="6"/>
+  <g class="insect-model" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  {% if item.kind == 'caterpillar' %}
+    <path d="m53 113 7 14m20-17 3 17m22-17 2 17m22-17 2 17m22-17 3 17m20-18 7 14"/>
+    {% for x in [62,85,108,131,154,177] %}<ellipse cx="{{ x }}" cy="100" rx="18" ry="24" class="specimen-fill"/><path class="insect-spines" d="M{{ x }} 77v-20m-5 9 5 5 6-5m-6 6-8-4m8-3 9-5"/>{% endfor %}<circle cx="184" cy="95" r="3" class="insect-eye"/>
+  {% elif item.kind in ['bee','wasp','fly','mosquito'] %}
+    <g class="insect-wings"><path class="specimen-wing" d="M113 86C62 65 34 19 48 15c25-6 62 30 65 71Zm14 0c51-21 79-67 65-71-25-6-62 30-65 71Z"/><path class="wing-vein" d="M113 86 52 22m43 40-27-7m31 13-4-24m32 42 61-64m-43 40 27-7m-31 13 4-24"/></g>
+    <path d="m103 85-26 7-16 24m76-31 26 7 16 24m-73-14-22 18-5 22m55-40 22 18 5 22m-48-56-28-20m42 20 28-20"/>
+    <ellipse cx="120" cy="117" rx="{{ 12 if item.kind == 'mosquito' else 21 }}" ry="35" class="specimen-fill"/>
+    <path class="insect-bands" d="M105 112h30m-30 15h30m-27-27h24m-24 39h24"/><ellipse cx="120" cy="80" rx="{{ 18 if item.kind == 'bee' else 12 }}" ry="20" class="specimen-fill"/><circle cx="120" cy="53" r="13" class="specimen-fill"/>
+    <ellipse class="insect-eye" cx="111" cy="51" rx="5" ry="7"/><ellipse class="insect-eye" cx="129" cy="51" rx="5" ry="7"/><path class="insect-glint" d="M115 72q-5 7-3 13m2 17v27"/>
+    <path d="m112 43-10-17m26 17 10-17"/>{% if item.kind == 'mosquito' %}<path d="M120 40V14"/>{% endif %}
+  {% else %}
+    <path d="m103 76-28-13-16-23m78 36 28-13 16-23m-78 51-35 8-14 20m83-28 35 8 14 20m-78-8-25 24-7 23m56-47 25 24 7 23"/>
+    <ellipse cx="120" cy="125" rx="{{ 23 if item.kind == 'ant' else 29 }}" ry="29" class="specimen-fill"/><ellipse cx="120" cy="89" rx="{{ 7 if item.kind == 'ant' else 16 }}" ry="10" class="specimen-fill"/><ellipse cx="120" cy="72" rx="15" ry="18" class="specimen-fill"/><ellipse cx="120" cy="42" rx="19" ry="17" class="specimen-fill"/>
+    <path class="insect-glint" d="M105 112q-8 11-2 22m10-101q-7 4-7 10"/>
+    {% if item.kind in ['flea','louse'] %}<path class="insect-bands" d="M95 112h50m-52 11h54m-51 11h48"/>{% endif %}
+    <path d="m109 34-14-16m36 16 14-16"/>
+    {% if item.kind in ['bug','beetle'] %}<path d="M120 92v58m-23-43 23 19 23-19"/>{% endif %}
+    <circle cx="108" cy="40" r="4" class="insect-eye"/><circle cx="132" cy="40" r="4" class="insect-eye"/><path d="m112 27 2-4m12 4-2-4m-10 32-5 9 8-2m9-7 5 9-8-2"/>
+  {% endif %}
+  </g>
+</svg>
+{%- endmacro %}

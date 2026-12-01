@@ -1,0 +1,26 @@
+{% extends 'app_base.html' %}
+{% from 'macros.html' import icon %}
+{% from 'specimen.html' import specimen %}
+{% block title %}Conquistas{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow form-eyebrow">CONHEÇA. JOGUE. DESCUBRA.</div><h1>Conquistas<span class="greeting-period">.</span></h1><p>20 espécies impressionantes. Uma coleção para conquistar.</p></div><a class="button button-primary" href="{{ url_for('arena.index') }}">{{ icon('swords') }} Ir para a Arena</a></div>
+<section class="collection-banner">
+  <div>{{ icon('trophy') }}<h2>Sua próxima descoberta começa com uma vitória.</h2><p>Você começa com três espécies. Cada vitória libera mais uma para jogar.</p></div>
+  <div class="collection-progress"><strong>{{ stats.available|length }} <span>/ 20 espécies</span></strong><progress value="{{ stats.available|length }}" max="20" aria-label="Espécies desbloqueadas"></progress><span>{{ stats.wins }} vitória{{ 's' if stats.wins != 1 }} na Arena</span></div>
+</section>
+<p class="catalog-note">Seleção educativa de insetos de importância médica. O risco depende da exposição e da região; a ordem da coleção indica a progressão do jogo. As ilustrações são estilizadas.</p>
+<div class="collection-toolbar"><h2>Seu catálogo de espécies</h2><label class="catalog-search">{{ icon('search') }}<input type="search" id="species-search" placeholder="Buscar por nome ou risco" aria-label="Buscar espécies"></label></div>
+<p id="collection-empty" class="notice notice-info" hidden>Nenhuma espécie encontrada. Tente outro nome.</p>
+<div class="species-grid">
+{% for item in species %}
+{% set unlocked = item.id in unlocked_ids %}
+<article class="species-card {{ 'species-locked' if not unlocked }}" data-species-card data-search="{{ (item.name ~ ' ' ~ item.scientific ~ ' ' ~ item.category)|lower }}">
+  <div class="species-art">{{ specimen(item) }}<span class="species-status {{ 'is-unlocked' if unlocked }}">{{ icon('check' if unlocked else 'lock') }} {{ 'Liberada' if unlocked else 'Bloqueada na Arena' }}</span></div>
+  <div class="species-body"><span class="risk-label">{{ item.category }}</span><h3>{{ item.name }}</h3><p class="scientific-name"><i>{{ item.scientific }}</i></p><p class="species-risk">{{ item.risk }}</p><a class="species-source" href="{{ item.source }}" target="_blank" rel="noopener noreferrer">Fonte: {{ item.source_name }}</a>
+    <div class="species-unlock">{% if unlocked %}<span>{{ wins_by_species.get(item.id, 0) }} vitória(s) com esta espécie</span><a class="button button-outline" href="{{ url_for('arena.index', especie=item.id) }}">Jogar com esta espécie</a>{% else %}<span>{{ icon('lock') }} Libera com {{ loop.index - starter_count }} vitória(s) no total</span><span class="locked-hint">Vença mais {{ loop.index - starter_count - stats.wins }} batalha(s).</span>{% endif %}</div>
+  </div>
+</article>
+{% endfor %}
+</div>
+<script src="{{ url_for('static', filename='collection.js') }}" defer></script>
+{% endblock %}

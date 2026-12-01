@@ -1,0 +1,46 @@
+/* Modelos com carapaça, olhos e nervuras; a animação usa os resultados do servidor. */
+.specimen-fill { fill:currentColor; fill-opacity:.92; stroke:#29362a; stroke-width:1.5; }
+.specimen-orbit { opacity:.06; }
+.insect-shadow { fill:#172f23; opacity:.14; }
+.insect-eye { fill:#1b241d; stroke:#b2ba9b; stroke-width:1; }
+.insect-glint { stroke:#edf2cb; stroke-width:3; opacity:.38; }
+.insect-bands { stroke:#302e20; stroke-width:6; opacity:.85; }
+.insect-spines { stroke:#758754; stroke-width:1.6; }
+.wing-vein { stroke:currentColor; opacity:.5; stroke-width:.8; }
+.specimen-wing { fill:#e0ebe0; fill-opacity:.58; stroke-width:1.2; }
+.species-art { background:radial-gradient(ellipse at center,#f7faef,#dfe8d7); }
+.species-card { transition:transform .2s,box-shadow .2s; }
+.species-card:hover { transform:translateY(-4px); box-shadow:0 12px 24px #123f3412; }
+.species-locked .specimen { opacity:.7; filter:saturate(.4); }
+.kind-wasp .specimen-fill { fill:#ad8a35; }.kind-wasp .insect-bands { stroke:#272a21; stroke-width:8; }
+.kind-fly .specimen-fill { fill:#53675c; }.kind-fly .insect-eye { fill:#923b2a; }
+.kind-beetle .specimen-fill { fill:#ad5432; }.kind-beetle .insect-model>ellipse:nth-of-type(2) { fill:#242f29; }
+.kind-louse .specimen-fill { fill:#aa9773; }.kind-flea .specimen-fill { fill:#74462d; }
+.kind-mosquito .insect-bands { stroke:#d3daca; stroke-width:2; }
+.battle-board { box-shadow:0 16px 44px #14382910; }
+.fighters { position:relative; overflow:hidden; isolation:isolate; min-height:420px; padding-top:35px; background:radial-gradient(ellipse at 50% -15%,#78995980,transparent 62%),linear-gradient(180deg,#152e24,#233a29 64%,#3d3f28); color:#eef2dd; }
+.fighters:before { content:""; position:absolute; inset:0; z-index:-1; background:radial-gradient(ellipse at 10% 85%,#8c976528 0 8%,transparent 9%),radial-gradient(ellipse at 90% 90%,#b6a36b20 0 10%,transparent 11%),radial-gradient(ellipse at 22% 10%,#cada9816 0 5%,transparent 7%),radial-gradient(ellipse at 77% 22%,#cada9820 0 3%,transparent 5%); filter:blur(8px); }
+.fighters:after { content:""; position:absolute; z-index:-1; left:-10%; right:-10%; bottom:85px; height:75px; border-radius:50%; background:radial-gradient(ellipse,#a5a06c36,transparent 70%); border-top:1px solid #d1cd9d23; transform:rotate(-2deg); }
+.arena-foliage { position:absolute; inset:0; width:100%; height:100%; color:#a7b278; opacity:.23; pointer-events:none; z-index:-1; }
+.fighter { position:relative; z-index:1; }.fighter .fighter-side { color:#d0dfb6; }.fighter>p { color:#c1cbb4; }.fighter .specimen { height:240px; transform:rotate(90deg); filter:drop-shadow(0 15px 7px #0006); color:var(--specimen-color); }
+.enemy .specimen { transform:rotate(-90deg); }.fighter .insect-shadow { display:none; }
+.fighter .kind-caterpillar { transform:none; }.enemy .kind-caterpillar { transform:scaleX(-1); }
+.fighter .specimen-fill { stroke:#171f19; }.fighter .kind-mosquito { --specimen-color:#92a69a; }.fighter .kind-ant { --specimen-color:#b6764d; }
+.fighters .versus { color:#d9d8a8; border-color:#b2c38540; background:#1e352cc9; font-weight:600; }
+.battle-announcer { padding:17px 22px; text-align:center; font-size:.9375rem; background:#e9eedf; border-bottom:1px solid #dbe4d1; color:#395035; min-height:55px; line-height:1.5; }
+.battle-actions { padding-top:22px; }.battle-action { transition:transform .15s,background .15s,box-shadow .15s; }.battle-action:not(:disabled):hover { transform:translateY(-3px); box-shadow:0 5px 13px #27412814; }.battle-action:disabled { cursor:wait; }
+.fighter .insect-wings { transform-origin:120px 80px; animation:wing-beat .18s ease-in-out infinite alternate; }
+.fighter .kind-ant .insect-model,.fighter .kind-caterpillar .insect-model { transform-origin:center; animation:insect-breathe 2s ease-in-out infinite alternate; }
+.combat-number { position:absolute; left:45%; top:32%; color:#fff3d5; font-size:2rem; font-weight:800; text-shadow:0 2px 8px #000; pointer-events:none; z-index:4; animation:damage-rise .85s ease-out both; }.combat-number.is-heal { color:#d6ffaf; }
+.taking-hit:after { content:""; position:absolute; width:72px; height:72px; left:calc(50% - 36px); top:35%; border-radius:50%; background:radial-gradient(circle,#fff8cacc,#edc36f44 50%,transparent 70%); pointer-events:none; animation:hit-burst .25s ease-out; }
+.using-special .specimen { filter:drop-shadow(0 0 16px #f8d47e); }.is-defending .specimen { filter:drop-shadow(0 0 16px #aee2c1); }
+.celebrate-win .battle-result { animation:victory-reveal .65s ease-out; }.battle-result { border-left:4px solid #83a445; }
+.arena-feedback { margin:20px 0; padding:20px; background:#fff2e5; border:1px solid #e2c59f; border-radius:10px; display:flex; flex-wrap:wrap; gap:15px; align-items:center; line-height:1.7; }.arena-feedback .button { width:auto; }
+@keyframes wing-beat { from { transform:scaleX(.9); opacity:.65; } to { transform:scaleX(1.05); opacity:1; } }
+@keyframes insect-breathe { from { transform:translateY(0); } to { transform:translateY(2px); } }
+@keyframes damage-rise { from { opacity:1; transform:translateY(10px) scale(.8); } to { opacity:0; transform:translateY(-55px) scale(1.15); } }
+@keyframes hit-burst { from { transform:scale(.5); opacity:1; } to { transform:scale(1.5); opacity:0; } }
+@keyframes victory-reveal { from { transform:translateY(12px); opacity:.2; } to { transform:translateY(0); opacity:1; } }
+@media(max-width:760px) { .fighters { min-height:330px; gap:6px; }.fighter .specimen { height:150px; }.fighter h3 { font-size:.9375rem; line-height:1.4; }.combat-number { font-size:1.6rem; }.battle-announcer { padding:15px 12px; font-size:.875rem; }.battle-action span { font-size:.8125rem; }.main-nav .nav-link { font-size:.875rem; }.battle-actions { gap:7px; }.fighter-selection .fighter-option { min-height:210px; } }
+@media(max-width:380px) { .main-nav { grid-template-columns:repeat(2,minmax(0,1fr)); }.main-nav .nav-link { flex-direction:row; justify-content:center; }.fighter .specimen { height:125px; }.fighters { min-height:300px; } }
+@media(prefers-reduced-motion:reduce) { .fighter .insect-wings,.fighter .insect-model,.combat-number,.taking-hit:after,.celebrate-win .battle-result { animation:none!important; }.species-card,.battle-action { transition:none; } }

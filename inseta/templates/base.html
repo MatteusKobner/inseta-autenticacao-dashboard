@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#123f34">
+  <meta name="description" content="Inseta: seu espaço de novas descobertas. Crie sua conta e acesse seu painel pessoal.">
+  <title>{% block title %}Inseta{% endblock %} · Inseta</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='collection.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='arena-motion.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='arena-tactics.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Pular para o conteúdo</a>
+  {% block body %}{% endblock %}
+</body>
+</html>

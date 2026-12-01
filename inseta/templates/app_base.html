@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import icon, brand, flashes %}
+{% block body_class %}dashboard-page{% endblock %}
+{% block body %}
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    {{ brand() }}
+    <div class="workspace-label">SEU ESPAÇO PESSOAL</div>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="{{ url_for('dashboard.index') }}" class="nav-link {{ 'active' if active_page == 'dashboard' }}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>{{ icon('grid') }} Visão geral</a>
+      <a href="{{ url_for('arena.achievements') }}" class="nav-link {{ 'active' if active_page == 'achievements' }}" {% if active_page == 'achievements' %}aria-current="page"{% endif %}>{{ icon('trophy') }} Conquistas</a>
+      <a href="{{ url_for('arena.index') }}" class="nav-link {{ 'active' if active_page == 'arena' }}" {% if active_page == 'arena' %}aria-current="page"{% endif %}>{{ icon('swords') }} Arena</a>
+      <a href="{{ url_for('dashboard.account') }}" class="nav-link {{ 'active' if active_page == 'account' }}" {% if active_page == 'account' %}aria-current="page"{% endif %}>{{ icon('user') }} Minha conta</a>
+    </nav>
+    <div class="sidebar-note">{{ icon('leaf') }}<p>Grandes jornadas começam com um pequeno passo.</p><span>Que bom ter você aqui.</span></div>
+    <div class="sidebar-account">
+      <div class="avatar">{{ g.user.name[0]|upper }}</div>
+      <div class="sidebar-user"><strong>{{ g.user.name }}</strong><span>Conta pessoal</span></div>
+      <form method="post" action="{{ url_for('auth.logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button class="icon-button" type="submit" aria-label="Sair da conta" title="Sair da conta">{{ icon('logout') }}</button>
+      </form>
+    </div>
+  </aside>
+  <div class="app-content">
+    <header class="app-header">
+      <div class="breadcrumb"><span>Meu espaço</span><span class="breadcrumb-separator">/</span><strong>{{ {'dashboard': 'Visão geral', 'account': 'Minha conta', 'achievements': 'Conquistas', 'arena': 'Arena'}[active_page] }}</strong></div>
+      <div class="header-actions"><span class="session-badge">{{ icon('shield') }} Sessão ativa</span><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="logout-button" type="submit">{{ icon('logout') }}<span>Sair</span></button></form></div>
+    </header>
+    <main id="main" class="dashboard-main">
+      {{ flashes() }}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="dashboard-footer"><span>© {{ current_year }} Inseta. Feito para novos começos.</span><span>{{ icon('lock') }} Área de acesso restrito</span></footer>
+  </div>
+</div>
+{% endblock %}

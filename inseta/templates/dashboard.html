@@ -1,0 +1,19 @@
+{% extends 'app_base.html' %}
+{% from 'macros.html' import icon %}
+{% block title %}Visão geral{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow form-eyebrow">UM NOVO DIA, NOVAS POSSIBILIDADES</div><h1>Olá, {{ g.user.name.split()[0] }}<span class="greeting-period">.</span></h1><p>Bem-vindo ao seu espaço. É bom ter você de volta.</p></div><div class="date-label">{{ icon('calendar') }}{{ g.login_session.created_at|localdate }}</div></div>
+<section class="welcome-card" aria-labelledby="welcome-title">
+  <div class="welcome-copy"><span class="welcome-kicker">SEU PONTO DE PARTIDA</span><h2 id="welcome-title">Seu espaço está pronto.<br>O próximo passo é seu.</h2><p>Um lugar para chamar de seu, com acesso seguro<br class="desktop-break"> e tudo o que você precisa para começar.</p><a class="button button-light" href="{{ url_for('dashboard.account') }}">{{ icon('user') }} Conhecer minha conta</a></div>
+  <img class="welcome-art" src="{{ url_for('static', filename='moth.svg') }}" width="620" height="460" alt="">
+</section>
+<section class="stat-grid" aria-label="Resumo da sua conta">
+  <article class="stat-card"><div class="stat-icon">{{ icon('user') }}</div><div><p>Sua conta</p><strong>Ativa</strong><span>Tudo certo para continuar</span></div>{{ icon('check', 'stat-check') }}</article>
+  <article class="stat-card"><div class="stat-icon">{{ icon('calendar') }}</div><div><p>Por aqui desde</p><strong>{{ g.user.created_at|localdate }}</strong><span>O início da sua jornada</span></div></article>
+  <article class="stat-card"><div class="stat-icon">{{ icon('clock') }}</div><div><p>Acesso anterior</p><strong class="stat-date">{{ g.login_session.previous_login_at|localdate(true) }}</strong><span>{{ 'Bem-vindo à Inseta!' if not g.login_session.previous_login_at else 'Horário de Brasília' }}</span></div></article>
+</section>
+<div class="details-grid">
+  <section class="panel profile-panel" aria-labelledby="profile-title"><div class="panel-heading"><h2 id="profile-title">Um pouco sobre você</h2><a href="{{ url_for('dashboard.account') }}">Ver minha conta</a></div><div class="profile-summary"><div class="avatar avatar-large">{{ g.user.name[0]|upper }}</div><div><h3>{{ g.user.name }}</h3><p>{{ g.user.email }}</p></div><span class="pill">Conta pessoal</span></div><div class="profile-meta"><span>{{ icon('calendar') }} Membro desde {{ g.user.created_at|localdate }}</span><span>{{ icon('shield') }} Acesso autenticado</span></div></section>
+  <section class="panel security-panel" aria-labelledby="security-title"><div class="security-icon">{{ icon('shield') }}</div><h2 id="security-title">Você está em um espaço seguro.</h2><p>Esta área é exclusiva para você. Ao terminar, use o botão <strong>Sair</strong> para encerrar seu acesso.</p><div class="security-foot">{{ icon('check') }} Sua sessão está protegida</div></section>
+</div>
+{% endblock %}

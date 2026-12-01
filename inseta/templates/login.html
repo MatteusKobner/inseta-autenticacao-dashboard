@@ -1,0 +1,26 @@
+{% extends 'auth_base.html' %}
+{% from 'macros.html' import icon, flashes, password_field %}
+{% block title %}Entrar{% endblock %}
+{% block switch %}<span>Ainda não tem uma conta?</span> <a href="{{ url_for('auth.signup') }}">Criar conta</a>{% endblock %}
+{% block form %}
+<div class="form-symbol">{{ icon('leaf') }}</div>
+<div class="eyebrow form-eyebrow">BOM TER VOCÊ POR AQUI</div>
+<h2>Seu próximo começo.</h2>
+<p class="form-description">Entre na sua conta e sinta-se em casa.</p>
+{{ flashes() }}
+{% if error %}<div class="notice notice-error" role="alert">{{ icon('info') }}<span>{{ error }}</span></div>{% endif %}
+<form method="post" action="{{ url_for('auth.login') }}" class="auth-form" data-submit-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field">
+    <label for="email">E-mail</label>
+    <div class="input-wrap">
+      {{ icon('mail', 'input-icon') }}
+      <input type="email" id="email" name="email" value="{{ email }}" placeholder="voce@exemplo.com" autocomplete="username" maxlength="254" required spellcheck="false" autocapitalize="none">
+    </div>
+  </div>
+  {{ password_field('password', 'Senha', 'current-password') }}
+  <button class="button button-primary" type="submit" data-loading-text="Entrando…">Entrar na minha conta</button>
+</form>
+<div class="form-divider"><span>SEU ESPAÇO COMEÇA AQUI</span></div>
+<p class="form-bottom">Novo por aqui? <a href="{{ url_for('auth.signup') }}">Crie sua conta gratuitamente.</a></p>
+{% endblock %}

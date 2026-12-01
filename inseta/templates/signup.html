@@ -1,0 +1,34 @@
+{% extends 'auth_base.html' %}
+{% from 'macros.html' import icon, password_field %}
+{% block title %}Criar conta{% endblock %}
+{% block switch %}<span>Já faz parte?</span> <a href="{{ url_for('auth.login') }}">Entrar na conta</a>{% endblock %}
+{% block form_class %}signup-container{% endblock %}
+{% block form %}
+<div class="eyebrow form-eyebrow">DÊ O PRIMEIRO PASSO</div>
+<h2>Todo começo tem asas.</h2>
+<p class="form-description">Crie sua conta. Seu espaço está esperando por você.</p>
+{% if errors %}<div class="notice notice-error" role="alert">{{ icon('info') }}<span>Confira os campos indicados para criar sua conta.</span></div>{% endif %}
+<form method="post" action="{{ url_for('auth.signup') }}" class="auth-form" data-submit-form>
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="field">
+    <label for="name">Nome</label>
+    <div class="input-wrap {{ 'invalid' if errors.name }}">
+      {{ icon('user', 'input-icon') }}
+      <input type="text" id="name" name="name" value="{{ values.name }}" placeholder="Como podemos chamar você?" autocomplete="name" minlength="2" maxlength="80" required {% if errors.name %}aria-invalid="true" aria-describedby="name-error"{% endif %}>
+    </div>
+    {% if errors.name %}<p class="field-error" id="name-error">{{ errors.name }}</p>{% endif %}
+  </div>
+  <div class="field">
+    <label for="email">E-mail</label>
+    <div class="input-wrap {{ 'invalid' if errors.email }}">
+      {{ icon('mail', 'input-icon') }}
+      <input type="email" id="email" name="email" value="{{ values.email }}" placeholder="voce@exemplo.com" autocomplete="username" maxlength="254" required spellcheck="false" autocapitalize="none" {% if errors.email %}aria-invalid="true" aria-describedby="email-error"{% endif %}>
+    </div>
+    {% if errors.email %}<p class="field-error" id="email-error">{{ errors.email }}</p>{% endif %}
+  </div>
+  {{ password_field('password', 'Senha', 'new-password', errors.get('password'), 'Use pelo menos 8 caracteres.') }}
+  {{ password_field('password_confirmation', 'Confirmar senha', 'new-password', errors.get('password_confirmation')) }}
+  <button class="button button-primary" type="submit" data-loading-text="Criando sua conta…">Criar minha conta</button>
+</form>
+<p class="form-bottom signup-bottom">Já tem seu espaço? <a href="{{ url_for('auth.login') }}">Faça login.</a></p>
+{% endblock %}

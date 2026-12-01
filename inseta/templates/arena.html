@@ -1,0 +1,47 @@
+{% extends 'app_base.html' %}
+{% from 'macros.html' import icon %}
+{% from 'specimen.html' import specimen %}
+{% block title %}Arena{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow form-eyebrow">PEQUENOS INSETOS. GRANDES DUELOS.</div><h1>Arena<span class="greeting-period">.</span></h1><p>Escolha seu inseto e vença uma batalha por vez.</p></div><a class="button button-outline arena-collection-link" href="{{ url_for('arena.achievements') }}">{{ icon('trophy') }} Ver conquistas</a></div>
+<div class="arena-stats"><span><strong>{{ stats.wins }}</strong> vitórias</span><span><strong>{{ stats.losses }}</strong> derrotas</span><span><strong>{{ stats.available|length }}/20</strong> espécies liberadas</span></div>
+{% if battle %}
+{% set player = by_id[battle.player_species] %}{% set enemy = by_id[battle.opponent_species] %}
+<section id="battle" class="battle-board" aria-labelledby="battle-title" data-battle-id="{{ battle.id }}" data-turn="{{ battle.turn }}" data-status="{{ battle.status }}" data-charge="{{ battle.charge }}" data-enemy-intent="{{ enemy_intent.key }}">
+  <div class="battle-heading"><h2 id="battle-title">{{ 'Batalha em andamento' if battle.status == 'active' else 'Vitória!' if battle.status == 'won' else 'Fim de batalha' }}</h2><span>{{ 'Turno ' ~ battle.turn if battle.status == 'active' else 'Partida finalizada' }}</span></div>
+  <div class="fighters">
+    <svg class="arena-foliage" viewBox="0 0 1100 400" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M-15 380Q100 310 77 203m-15 85q-40-5-50-40 42 0 50 40Zm14-30q31-7 37-40-34 4-37 40Zm-33 61q-33-2-43-30 33-2 43 30ZM1110 370q-92-80-73-174m-2 93q39-7 47-40-40 1-47 40Zm3-38q-32-6-39-36 33 4 39 36Zm20 65q35-3 44-31-34 0-44 31Z"/></g></svg>
+    <article class="fighter"><span class="fighter-side">VOCÊ</span>{{ specimen(player) }}<h3>{{ player.name }}</h3><p><i>{{ player.scientific }}</i></p><label for="player-health">Vida <strong>{{ battle.player_hp }} / {{ player.hp }}</strong></label><progress id="player-health" value="{{ battle.player_hp }}" max="{{ player.hp }}"></progress></article>
+    <span class="versus" aria-label="contra">VS</span>
+    <article class="fighter enemy"><span class="fighter-side">ADVERSÁRIO</span>{{ specimen(enemy) }}<h3>{{ enemy.name }}</h3><p><i>{{ enemy.scientific }}</i></p><label for="enemy-health">Vida <strong>{{ battle.opponent_hp }} / {{ enemy.hp }}</strong></label><progress id="enemy-health" value="{{ battle.opponent_hp }}" max="{{ enemy.hp }}"></progress></article>
+  </div>
+  <p class="battle-announcer" role="status" aria-live="polite">{{ 'Sua vez. Escolha seu movimento.' if battle.status == 'active' else 'Batalha concluída.' }}</p>
+  {% if battle.status == 'active' %}
+  <div class="tactical-hud">
+    <section class="enemy-intent intent-{{ enemy_intent.key }}" aria-label="Próxima ação do adversário"><span>INTENÇÃO DO ADVERSÁRIO</span><h3>{{ enemy_intent.label }}{% if damage_preview.incoming[1] %} · {{ damage_preview.incoming[0] }}–{{ damage_preview.incoming[1] }} de dano{% endif %}</h3><p>{{ enemy_intent.hint }}</p></section>
+    <section class="charge-panel" aria-label="Carga do especial"><label for="special-charge">Especial <strong>{{ battle.charge }}/{{ special_cost }} cargas</strong></label><progress id="special-charge" value="{{ battle.charge }}" max="{{ special_cost }}"></progress><p>Cada ataque básico gera 1 carga. Defender não gera carga.</p></section>
+  </div>
+  <form method="post" action="{{ url_for('arena.action') }}" class="battle-actions">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="battle_id" value="{{ battle.id }}"><input type="hidden" name="turn" value="{{ battle.turn }}">
+    <button type="submit" name="action" value="attack" class="battle-action">{{ icon('swords') }}<strong>Atacar</strong><span>{{ damage_preview.attack[0] }}–{{ damage_preview.attack[1] }} de dano · +1 carga</span></button>
+    <button type="submit" name="action" value="defend" class="battle-action">{{ icon('shield') }}<strong>Defender</strong><span>Reduz {{ damage_preview.block_percent }}% do dano · sem cura</span></button>
+    <button type="submit" name="action" value="special" class="battle-action special-action" {% if battle.charge < special_cost %}disabled{% endif %}>{{ icon('bolt') }}<strong>Especial</strong><span>{% if battle.charge < special_cost %}Ataque para carregar · {{ battle.charge }}/{{ special_cost }}{% else %}{{ player.skill }} · {{ damage_preview.special[0] }}–{{ damage_preview.special[1] }} de dano{% endif %}</span></button>
+    <button type="submit" name="action" value="abandon" class="abandon-button">Desistir desta batalha</button>
+  </form>
+  {% else %}
+  <div class="battle-result" role="status">{{ icon('trophy' if battle.status == 'won' else 'shield') }}<div><strong>{{ 'Boa batalha! Você venceu.' if battle.status == 'won' else 'O adversário venceu desta vez.' }}</strong><p>{% if battle.unlocked_species %}Nova espécie liberada: <b>{{ by_id[battle.unlocked_species].name }}</b>!{% elif battle.status == 'won' %}Você já completou a coleção. Continue somando vitórias!{% else %}Suas conquistas estão salvas. Escolha um inseto e tente novamente.{% endif %}</p></div></div>
+  {% endif %}
+  <details class="battle-log" open><summary>Registro da batalha</summary><ol>{% for entry in log %}<li>{{ entry }}</li>{% endfor %}</ol></details>
+</section>
+{% endif %}
+{% if not battle or battle.status != 'active' %}
+<section class="fighter-selection" aria-labelledby="choose-title"><div class="collection-toolbar"><h2 id="choose-title">Escolha seu próximo competidor</h2><span>{{ stats.available|length }} disponíveis</span></div>
+<form method="post" action="{{ url_for('arena.start') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="fighter-options">{% for item in stats.available %}<label class="fighter-option"><input type="radio" name="species" value="{{ item.id }}" required {{ 'checked' if item.id == selected }}>{{ specimen(item) }}<strong>{{ item.name }}</strong><span>Vida {{ item.hp }} · Ataque {{ item.attack }} · Defesa {{ item.defense }}</span></label>{% endfor %}</div>
+<button class="button button-primary start-battle" type="submit">{{ icon('swords') }} Começar batalha</button></form></section>
+{% endif %}
+<details class="arena-rules"><summary>Como jogar</summary><p>Observe a intenção do adversário antes de agir. Ataques básicos causam dano e geram uma carga; o especial exige e consome três cargas, causando 12 de dano extra. Defender não cura nem carrega o especial: reduz 60% do impacto, mas apenas 35% se você repetir a guarda. O adversário alterna aproximação, investida forte e recuperação. Na recuperação ele não ataca e fica exposto a 6 de dano extra; sua vida não aumenta. As faixas de dano aparecem antes da escolha. Se você finalizar o adversário, ele não contra-ataca. Reduza a vida dele a zero para vencer e liberar a próxima espécie. Suas conquistas e partidas ficam salvas ao sair.</p></details>
+<p class="catalog-note">Batalhas fictícias e sem violência gráfica. Os atributos do jogo não representam o risco médico nem a força real dos insetos.</p>
+<div class="arena-feedback" role="alert" hidden><span></span><button type="button" class="button button-outline" data-reload-arena>Atualizar partida</button></div>
+<script src="{{ url_for('static', filename='arena.js') }}" defer></script>
+{% endblock %}

@@ -1,0 +1,48 @@
+{% macro icon(name, class='') -%}
+<svg class="icon {{ class }}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name == 'mail' %}<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>
+{% elif name == 'lock' %}<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+{% elif name == 'eye' %}<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+{% elif name == 'user' %}<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>
+{% elif name == 'grid' %}<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>
+{% elif name == 'logout' %}<path d="M9 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4m6-12 4 4-4 4m-7-4h13"/>
+{% elif name == 'shield' %}<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/>
+{% elif name == 'check' %}<path d="m5 12 4 4L19 6"/>
+{% elif name == 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>
+{% elif name == 'calendar' %}<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 11h18m-13 5h2m4 0h2"/>
+{% elif name == 'leaf' %}<path d="M20 3C9 2 2 7 5 15c4 9 16 3 15-12ZM4 21 16 8"/>
+{% elif name == 'info' %}<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/>
+{% elif name == 'menu' %}<path d="M4 6h16M4 12h16M4 18h16"/>
+{% elif name == 'close' %}<path d="m6 6 12 12M6 18 18 6"/>
+{% elif name == 'trophy' %}<path d="M7 3h10v6a5 5 0 0 1-10 0V3Zm0 2H3v3a4 4 0 0 0 5 4m9-7h4v3a4 4 0 0 1-5 4m-4 2v6m-5 1h10"/>
+{% elif name == 'swords' %}<path d="m4 3 5 2 11 12-3 3L5 9 4 3Zm16 0-5 2-4 4m-2 6-5 5m0-5 5 5m6-5 5 5"/>
+{% elif name == 'bolt' %}<path d="m14 2-9 12h7l-2 8 9-12h-7l2-8Z"/>
+{% elif name == 'search' %}<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>
+{% endif %}
+</svg>
+{%- endmacro %}
+
+{% macro brand(light=false) -%}
+<a class="brand {{ 'brand-light' if light }}" href="{{ url_for('dashboard.home') }}" aria-label="Inseta, início">
+  <img src="{{ url_for('static', filename='brand.svg') }}" width="38" height="38" alt="">
+  <span>inseta<span class="brand-period">.</span></span>
+</a>
+{%- endmacro %}
+
+{% macro flashes() -%}
+{% for category, message in get_flashed_messages(with_categories=true) %}
+<div class="notice notice-{{ category }}" role="status">{{ icon('check' if category == 'success' else 'info') }}<span>{{ message }}</span></div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro password_field(id, label, autocomplete, error=none, hint=none) -%}
+<div class="field">
+  <label for="{{ id }}">{{ label }}</label>
+  <div class="input-wrap {{ 'invalid' if error }}">
+    {{ icon('lock', 'input-icon') }}
+    <input id="{{ id }}" name="{{ id }}" type="password" autocomplete="{{ autocomplete }}" required minlength="{{ '8' if autocomplete == 'new-password' else '1' }}" maxlength="128" placeholder="{{ 'Crie uma senha segura' if autocomplete == 'new-password' and id == 'password' else 'Digite sua senha novamente' if id == 'password_confirmation' else 'Digite sua senha' }}" {% if error %}aria-invalid="true" aria-describedby="{{ id }}-error"{% elif hint %}aria-describedby="{{ id }}-hint"{% endif %}>
+    <button class="password-toggle" type="button" data-password-toggle="{{ id }}" aria-label="Mostrar {{ label|lower }}" aria-pressed="false">{{ icon('eye') }}</button>
+  </div>
+  {% if error %}<p class="field-error" id="{{ id }}-error">{{ error }}</p>{% elif hint %}<p class="field-hint" id="{{ id }}-hint">{{ hint }}</p>{% endif %}
+</div>
+{%- endmacro %}

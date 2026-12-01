@@ -1,0 +1,10 @@
+{% extends 'app_base.html' %}
+{% from 'macros.html' import icon %}
+{% block title %}Minha conta{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow form-eyebrow">CADA JORNADA TEM UMA IDENTIDADE</div><h1>Minha conta<span class="greeting-period">.</span></h1><p>As informações que fazem deste espaço o seu lugar.</p></div></div>
+<div class="account-grid">
+  <section class="panel account-panel" aria-labelledby="account-title"><div class="account-cover"></div><div class="account-identity"><div class="avatar avatar-xl">{{ g.user.name[0]|upper }}</div><span class="pill">Conta ativa</span><h2 id="account-title">{{ g.user.name }}</h2><p>Que bom que você faz parte.</p></div><dl class="account-data"><div><dt>{{ icon('user') }} Nome</dt><dd>{{ g.user.name }}</dd></div><div><dt>{{ icon('mail') }} E-mail</dt><dd>{{ g.user.email }}</dd></div><div><dt>{{ icon('calendar') }} Conta criada em</dt><dd>{{ g.user.created_at|localdate(true) }}</dd></div></dl></section>
+  <div class="account-side"><section class="panel session-panel"><div class="security-icon">{{ icon('shield') }}</div><h2>Seu acesso atual</h2><p>Uma sessão só sua para explorar com tranquilidade.</p><dl class="session-data"><div><dt>Entrada</dt><dd>{{ g.login_session.created_at|localdate(true) }}</dd></div><div><dt>Válida até</dt><dd>{{ g.login_session.expires_at|localdate(true) }}</dd></div><div><dt>Fuso horário</dt><dd>Brasília (UTC−3)</dd></div></dl><form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="button button-outline" type="submit">{{ icon('logout') }} Sair da minha conta</button></form></section><div class="account-tip">{{ icon('info') }}<p>Em um computador compartilhado, encerre a sessão antes de sair.</p></div></div>
+</div>
+{% endblock %}

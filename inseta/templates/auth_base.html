@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import brand, icon, flashes %}
+{% block body_class %}auth-page{% endblock %}
+{% block body %}
+<div class="auth-layout">
+  <aside class="auth-story" aria-label="Bem-vindo à Inseta">
+    {{ brand(true) }}
+    <div class="story-copy">
+      <div class="eyebrow"><span></span> O EXTRAORDINÁRIO COMEÇA PEQUENO</div>
+      <h1>Pequenos começos.<br>Novas <em>descobertas.</em></h1>
+      <p>Um espaço só seu, pronto para o que vem a seguir.</p>
+    </div>
+    <div class="artwork-wrap">
+      <img class="moth-art" src="{{ url_for('static', filename='moth.svg') }}" width="620" height="460" alt="Ilustração botânica de uma mariposa com asas verdes e douradas">
+      <span class="artwork-caption">A natureza inspira. Você transforma.</span>
+    </div>
+    <div class="story-footer"><span>Feito para novos começos.</span><span>EST. {{ current_year }}</span></div>
+  </aside>
+  <main class="auth-main" id="main">
+    <div class="mobile-brand">{{ brand() }}</div>
+    <div class="auth-topline">{% block switch %}{% endblock %}</div>
+    <div class="form-container {% block form_class %}{% endblock %}">
+      {% block form %}{% endblock %}
+    </div>
+    <footer class="auth-footer">{{ icon('shield') }}<span>Seu espaço. Seu acesso. Seus dados protegidos.</span></footer>
+  </main>
+</div>
+{% endblock %}
